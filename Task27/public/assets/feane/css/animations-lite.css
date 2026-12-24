@@ -1,0 +1,21 @@
+/* Feane – entrance animation only, for login / menu search / cart / profile pages.
+   Does not change any colours, fonts or layout. */
+:root { --fe-amber: #ffbe33; --fe-amber-2: #ff8a1f; --fe-ease: cubic-bezier(.2, .7, .2, 1); }
+@keyframes fe-page-in { from { opacity: 0; } to { opacity: 1; } }
+body { animation: fe-page-in .6s ease both; }
+.fe-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 100%;
+  transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--fe-amber), var(--fe-amber-2));
+  z-index: 2000; pointer-events: none;
+}
+html.js-anim .rv-page {
+  opacity: 0; transform: translate3d(0, 28px, 0);
+  transition: opacity .8s var(--fe-ease), transform .8s var(--fe-ease);
+  transition-delay: var(--d, 0ms);
+}
+html.js-anim .rv-page.rv-in, html.js-anim .rv-page.rv-done { opacity: 1; transform: none; transition-delay: 0ms; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  html.js-anim .rv-page { opacity: 1 !important; transform: none !important; }
+}

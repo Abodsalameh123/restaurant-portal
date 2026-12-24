@@ -1,0 +1,287 @@
+/* =========================================================
+   Feane – modern look + animations
+   Loaded AFTER style.css / responsive.css. Nothing in the
+   original files was edited; this layer only restyles/animates.
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --fe-amber: #ffbe33;
+  --fe-amber-2: #ff8a1f;
+  --fe-ink: #222831;
+  --fe-ink-2: #14181f;
+  --fe-soft: #f4f5f7;
+  --fe-ease: cubic-bezier(.2, .7, .2, 1);
+  --fe-radius: 24px;
+}
+
+/* ---------- Typography ---------- */
+body {
+  font-family: 'Plus Jakarta Sans', 'Open Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, h5, h6,
+.navbar-brand,
+.footer-logo,
+.offer_section .box .detail-box h5,
+.offer_section .box .detail-box h6 {
+  font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Page load + scroll progress ---------- */
+@keyframes fe-page-in { from { opacity: 0; } to { opacity: 1; } }
+body { animation: fe-page-in .6s ease both; }
+
+.fe-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 100%;
+  transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--fe-amber), var(--fe-amber-2));
+  z-index: 2000; pointer-events: none;
+}
+
+/* ---------- Header ---------- */
+.header_section { padding: 22px 0; position: relative; z-index: 20; }
+.navbar-brand span { font-weight: 800; letter-spacing: -0.02em; }
+
+.custom_nav-container .navbar-nav .nav-item .nav-link {
+  font-size: 13px; font-weight: 600; letter-spacing: .08em;
+  padding: 9px 20px; border-radius: 999px;
+  position: relative; transition: color .3s, background-color .3s;
+}
+.custom_nav-container .navbar-nav .nav-item:hover .nav-link,
+.custom_nav-container .navbar-nav .nav-item.active .nav-link {
+  background: rgba(255, 190, 51, .12);
+}
+
+.user_option .order_online {
+  background: linear-gradient(135deg, var(--fe-amber), var(--fe-amber-2));
+  color: #fff; font-weight: 600; border-radius: 999px;
+  box-shadow: 0 10px 24px -10px rgba(255, 150, 30, .8);
+  transition: transform .3s var(--fe-ease), box-shadow .3s;
+}
+.user_option .order_online:hover {
+  color: #fff; transform: translateY(-2px);
+  box-shadow: 0 16px 30px -10px rgba(255, 150, 30, .9);
+}
+.user_option .user_link, .user_option .cart_link, .user_option .nav_search-btn {
+  transition: transform .3s var(--fe-ease), color .3s;
+}
+.user_option .user_link:hover, .user_option .cart_link:hover, .user_option .nav_search-btn:hover {
+  transform: translateY(-2px) scale(1.12);
+}
+
+/* ---------- Buttons (shared) ---------- */
+.slider_section .detail-box a,
+.offer_section .box .detail-box a,
+.food_section .btn-box a,
+.about_section .detail-box a,
+.book_section .form_container button {
+  background: linear-gradient(135deg, var(--fe-amber), var(--fe-amber-2));
+  color: #fff;
+  box-shadow: 0 12px 28px -12px rgba(255, 140, 30, .85);
+  position: relative; overflow: hidden;
+  font-weight: 600;
+  transition: transform .35s var(--fe-ease), box-shadow .35s;
+}
+.slider_section .detail-box a:hover,
+.offer_section .box .detail-box a:hover,
+.food_section .btn-box a:hover,
+.about_section .detail-box a:hover,
+.book_section .form_container button:hover {
+  background: linear-gradient(135deg, var(--fe-amber), var(--fe-amber-2));
+  color: #fff; transform: translateY(-3px);
+  box-shadow: 0 18px 34px -12px rgba(255, 140, 30, .95);
+}
+/* shine sweep */
+.slider_section .detail-box a::after,
+.offer_section .box .detail-box a::after,
+.food_section .btn-box a::after,
+.about_section .detail-box a::after,
+.book_section .form_container button::after {
+  content: ""; position: absolute; top: 0; left: -75%; width: 50%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent);
+  transform: skewX(-20deg); transition: left .7s var(--fe-ease);
+}
+.slider_section .detail-box a:hover::after,
+.offer_section .box .detail-box a:hover::after,
+.food_section .btn-box a:hover::after,
+.about_section .detail-box a:hover::after,
+.book_section .form_container button:hover::after { left: 130%; }
+
+/* ---------- Section headings ---------- */
+.heading_container h2 {
+  font-weight: 800; font-size: clamp(2rem, 4vw, 2.9rem);
+  padding-bottom: 16px;
+}
+.heading_container h2::after {
+  content: ""; position: absolute; left: 0; bottom: 0;
+  width: 64px; height: 4px; border-radius: 4px;
+  background: linear-gradient(90deg, var(--fe-amber), var(--fe-amber-2));
+  transform-origin: left; transform: scaleX(0);
+  transition: transform .9s var(--fe-ease) .25s;
+}
+.heading_container.heading_center h2::after { left: 50%; margin-left: -32px; transform-origin: center; }
+.heading_container.rv-in h2::after,
+.heading_container.rv-done h2::after,
+html:not(.js-anim) .heading_container h2::after { transform: scaleX(1); }
+
+/* ---------- Hero / slider : 3D scroll motion ---------- */
+.hero_area { background: #0b0d10; }
+
+.slider_section .detail-box h1 {
+  font-weight: 800; letter-spacing: -0.03em; line-height: 1.02;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  background: linear-gradient(180deg, #fff 30%, #ffd98a);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.slider_section .detail-box p { font-size: 15px; line-height: 1.75; opacity: .85; max-width: 520px; }
+.slider_section .detail-box a { padding: 14px 46px; }
+
+.slider_section .carousel-indicators li { transition: all .35s var(--fe-ease); }
+
+/* the 3D stage (only when JS marks the page) */
+.home-3d .hero_area {
+  overflow: hidden;
+  perspective: 1100px;
+  perspective-origin: 50% 35%;
+}
+.home-3d .hero_area .bg-box {
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+.home-3d .hero_area .bg-box img { will-change: transform; }
+.home-3d .slider_section .carousel-inner { transform-style: preserve-3d; }
+.home-3d .slider_section .detail-box,
+.home-3d .slider_section .carousel-indicators {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+.home-3d .slider_section .detail-box { transform-origin: 0% 50%; }
+
+/* ---------- Offer ---------- */
+.offer_section .box {
+  border-radius: var(--fe-radius);
+  padding: 26px 24px;
+  background: linear-gradient(135deg, var(--fe-ink) 0%, var(--fe-ink-2) 100%);
+  border: 1px solid rgba(255, 255, 255, .06);
+  box-shadow: 0 24px 50px -28px rgba(0, 0, 0, .7);
+  transition: transform .5s var(--fe-ease), box-shadow .5s;
+}
+.offer_section .box:hover { transform: translateY(-8px); box-shadow: 0 34px 60px -26px rgba(0, 0, 0, .8); }
+.offer_section .box .img-box { border-color: var(--fe-amber); transition: transform .6s var(--fe-ease); }
+.offer_section .box:hover .img-box { transform: rotate(-6deg) scale(1.04); }
+.offer_section .box .detail-box h6 span {
+  background: linear-gradient(135deg, var(--fe-amber), var(--fe-amber-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.offer_section .box .detail-box a { padding: 10px 28px; }
+
+/* ---------- Menu cards ---------- */
+.food_section .filters_menu {
+  width: fit-content; max-width: 100%;
+  background: var(--fe-soft); border-radius: 999px; padding: 6px;
+  margin: 40px auto 20px;
+}
+.food_section .filters_menu li {
+  font-weight: 600; font-size: 14px; padding: 9px 24px;
+  transition: background-color .35s var(--fe-ease), color .35s, box-shadow .35s;
+}
+.food_section .filters_menu li:hover:not(.active) { background: rgba(0, 0, 0, .05); }
+.food_section .filters_menu li.active {
+  background: linear-gradient(135deg, var(--fe-amber), var(--fe-amber-2));
+  box-shadow: 0 10px 22px -10px rgba(255, 140, 30, .9);
+}
+
+.food_section .box {
+  border-radius: var(--fe-radius);
+  box-shadow: 0 22px 44px -28px rgba(0, 0, 0, .55);
+  transition: transform .5s var(--fe-ease), box-shadow .5s;
+}
+.food_section .box:hover { transform: translateY(-10px); box-shadow: 0 34px 60px -28px rgba(0, 0, 0, .7); }
+.food_section .box .img-box { border-radius: 0 0 0 56px; }
+.food_section .box .img-box img { transition: transform .7s var(--fe-ease); }
+.food_section .box:hover .img-box img { transform: scale(1.14) rotate(-4deg); }
+.food_section .box .options a {
+  background: linear-gradient(135deg, var(--fe-amber), var(--fe-amber-2));
+  transition: transform .35s var(--fe-ease);
+}
+.food_section .box .options a:hover { transform: scale(1.15) rotate(-8deg); }
+
+/* ---------- About ---------- */
+.about_section {
+  background:
+    radial-gradient(60% 80% at 85% 20%, rgba(255, 190, 51, .14), transparent 60%),
+    linear-gradient(135deg, var(--fe-ink) 0%, var(--fe-ink-2) 100%);
+  overflow: hidden;
+}
+@keyframes fe-float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-16px) rotate(1.5deg); } }
+.about_section .img-box img { animation: fe-float 6s ease-in-out infinite; filter: drop-shadow(0 30px 30px rgba(0, 0, 0, .45)); }
+.about_section .detail-box p { line-height: 1.8; opacity: .85; }
+
+/* ---------- Book ---------- */
+.book_section .form_container .form-control {
+  border-radius: 14px; border: 1.5px solid #e3e5e9; background: var(--fe-soft);
+  transition: border-color .3s, box-shadow .3s, background-color .3s, transform .3s var(--fe-ease);
+}
+.book_section .form_container .form-control:focus {
+  background: #fff; border-color: var(--fe-amber);
+  box-shadow: 0 0 0 4px rgba(255, 190, 51, .22); transform: translateY(-1px);
+}
+.book_section .form_container .nice-select { border-radius: 14px; }
+.book_section .map_container { border-radius: var(--fe-radius); box-shadow: 0 24px 50px -30px rgba(0, 0, 0, .6); }
+
+/* ---------- Clients ---------- */
+.client_section .box .detail-box { border-radius: var(--fe-radius); box-shadow: 0 22px 44px -28px rgba(0, 0, 0, .6); }
+.client_section .box .img-box img { transition: transform .5s var(--fe-ease); }
+.client_section .box:hover .img-box img { transform: scale(1.08) rotate(-4deg); }
+.client_section .owl-carousel .owl-nav .owl-prev,
+.client_section .owl-carousel .owl-nav .owl-next {
+  background: linear-gradient(135deg, var(--fe-amber), var(--fe-amber-2)); border: 0;
+  transition: transform .35s var(--fe-ease);
+}
+.client_section .owl-carousel .owl-nav .owl-prev:hover,
+.client_section .owl-carousel .owl-nav .owl-next:hover { transform: scale(1.12); }
+
+/* ---------- Footer ---------- */
+.footer_section a { transition: color .3s, transform .3s var(--fe-ease); }
+.footer_section .footer_social a { transition: transform .35s var(--fe-ease), background-color .3s, color .3s; }
+.footer_section .footer_social a:hover { transform: translateY(-4px) scale(1.1); }
+
+/* ---------- Scroll reveal ---------- */
+html.js-anim .rv {
+  opacity: 0;
+  transform: translate3d(0, 44px, 0);
+  transition: opacity .9s var(--fe-ease), transform .9s var(--fe-ease);
+  transition-delay: var(--d, 0ms);
+}
+html.js-anim .rv.rv-left  { transform: translate3d(-70px, 0, 0); }
+html.js-anim .rv.rv-right { transform: translate3d(70px, 0, 0); }
+html.js-anim .rv.rv-zoom  { transform: scale(.9) translate3d(0, 30px, 0); }
+html.js-anim .rv.rv-in    { opacity: 1; transform: none; }
+/* after the reveal ends JS swaps to rv-done so hover transitions are not delayed */
+html.js-anim .rv.rv-done  { opacity: 1; transform: none; transition-delay: 0ms; }
+
+/* ---------- Extra pages (login / menu search / cart / profile) ---------- */
+html.js-anim .rv-page {
+  opacity: 0; transform: translate3d(0, 28px, 0);
+  transition: opacity .8s var(--fe-ease), transform .8s var(--fe-ease);
+  transition-delay: var(--d, 0ms);
+}
+html.js-anim .rv-page.rv-in, html.js-anim .rv-page.rv-done { opacity: 1; transform: none; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
+  html.js-anim .rv, html.js-anim .rv-page { opacity: 1 !important; transform: none !important; }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 767px) {
+  .food_section .filters_menu { border-radius: 24px; justify-content: center; }
+  .food_section .filters_menu li { padding: 8px 16px; }
+  html.js-anim .rv.rv-left, html.js-anim .rv.rv-right { transform: translate3d(0, 40px, 0); }
+  .home-3d .hero_area { perspective: 800px; }
+}
